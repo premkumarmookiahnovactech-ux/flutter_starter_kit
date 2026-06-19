@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'core/config/app_config.dart';
 import 'core/di/injection.dart';
 import 'core/router/app_router.dart';
@@ -27,12 +28,32 @@ void main() async {
   );
 }
 
-class StarterApp extends StatelessWidget {
+class StarterApp extends StatefulWidget {
   const StarterApp({super.key});
 
   @override
+  State<StarterApp> createState() => _StarterAppState();
+}
+
+class _StarterAppState extends State<StarterApp> {
+  // Router is created once and never recreated — recreating it on every
+  // BlocBuilder rebuild resets navigation back to initialLocation (splash).
+  late final GoRouter _router;
+
+  @override
+  void initState() {
+    super.initState();
+    _router = AppRouter.create();
+  }
+
+  @override
+  void dispose() {
+    _router.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    // Read EasyLocalization values here — context IS a descendant of EasyLocalization
     final locale = context.locale;
     final supportedLocales = context.supportedLocales;
     final localizationsDelegates = context.localizationDelegates;
@@ -45,14 +66,13 @@ class StarterApp extends StatelessWidget {
       ],
       child: BlocBuilder<ThemeCubit, ThemeMode>(
         builder: (context, themeMode) {
-          final router = AppRouter.create(context);
           return MaterialApp.router(
             title: 'Starter Kit',
             debugShowCheckedModeBanner: false,
             theme: AppTheme.light,
             darkTheme: AppTheme.dark,
             themeMode: themeMode,
-            routerConfig: router,
+            routerConfig: _router,
             locale: locale,
             supportedLocales: supportedLocales,
             localizationsDelegates: localizationsDelegates,

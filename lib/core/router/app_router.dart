@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import '../../features/auth/presentation/bloc/auth_bloc.dart';
 import '../../features/auth/presentation/bloc/auth_state.dart';
@@ -9,15 +8,18 @@ import '../../features/auth/presentation/pages/otp_page.dart';
 import '../../features/auth/presentation/pages/register_page.dart';
 import '../../features/home/presentation/pages/home_page.dart';
 import '../../features/splash/presentation/pages/splash_page.dart';
+import '../di/injection.dart';
 import 'app_routes.dart';
 
 class AppRouter {
-  static GoRouter create(BuildContext context) {
+  static GoRouter create() {
+    final authBloc = sl<AuthBloc>();
+
     return GoRouter(
       initialLocation: AppRoutes.splash,
+      refreshListenable: GoRouterRefreshBloc(authBloc.stream),
       redirect: (ctx, state) {
-        final authState = ctx.read<AuthBloc>().state;
-        final isAuthenticated = authState is AuthAuthenticated;
+        final isAuthenticated = authBloc.state is AuthAuthenticated;
         final isAuthRoute = [
           AppRoutes.login,
           AppRoutes.register,
@@ -26,7 +28,9 @@ class AppRouter {
           AppRoutes.splash,
         ].contains(state.matchedLocation);
 
-        if (isAuthenticated && isAuthRoute && state.matchedLocation != AppRoutes.splash) {
+        if (isAuthenticated &&
+            isAuthRoute &&
+            state.matchedLocation != AppRoutes.splash) {
           return AppRoutes.home;
         }
         return null;
@@ -64,5 +68,20 @@ class AppRouter {
         body: Center(child: Text('Page not found: ${state.error}')),
       ),
     );
+  }
+}
+
+/// Makes GoRouter re-evaluate redirects whenever the BLoC emits a new state.
+class GoRouterRefreshBloc extends ChangeNotifier {
+  GoRouterRefreshBloc(Stream<dynamic> stream) {
+    _sub = stream.listen((_) => notifyListeners());
+  }
+
+  late final dynamic _sub;
+
+  @override
+  void dispose() {
+    _sub.cancel();
+    super.dispose();
   }
 }

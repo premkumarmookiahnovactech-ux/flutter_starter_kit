@@ -16,7 +16,11 @@ class AppTheme {
           foregroundColor: AppColors.grey900,
           elevation: 0,
           centerTitle: true,
-          titleTextStyle: AppTypography.titleLarge,
+          titleTextStyle: TextStyle(
+            fontSize: 22,
+            fontWeight: FontWeight.w600,
+            color: AppColors.grey900,
+          ),
         ),
         elevatedButtonTheme: ElevatedButtonThemeData(
           style: ElevatedButton.styleFrom(
@@ -102,7 +106,13 @@ class AppTheme {
           foregroundColor: AppColors.white,
           elevation: 0,
           centerTitle: true,
-          titleTextStyle: AppTypography.titleLarge,
+          // Explicitly set color — foregroundColor does NOT auto-apply to
+          // a custom titleTextStyle in Material3.
+          titleTextStyle: TextStyle(
+            fontSize: 22,
+            fontWeight: FontWeight.w600,
+            color: AppColors.white,
+          ),
         ),
         elevatedButtonTheme: ElevatedButtonThemeData(
           style: ElevatedButton.styleFrom(
@@ -147,6 +157,24 @@ class AppTheme {
           color: AppColors.surfaceDark,
           elevation: 0,
           shape: RoundedRectangleBorder(borderRadius: AppRadius.lg_),
+        ),
+        // Full text theme for dark mode — without this all text defaults to
+        // black (Material's default) which is invisible on dark backgrounds.
+        textTheme: TextTheme(
+          displayLarge: AppTypography.displayLarge.copyWith(color: AppColors.white),
+          displayMedium: AppTypography.displayMedium.copyWith(color: AppColors.white),
+          headlineLarge: AppTypography.headlineLarge.copyWith(color: AppColors.white),
+          headlineMedium: AppTypography.headlineMedium.copyWith(color: AppColors.white),
+          headlineSmall: AppTypography.headlineSmall.copyWith(color: AppColors.white),
+          titleLarge: AppTypography.titleLarge.copyWith(color: AppColors.white),
+          titleMedium: AppTypography.titleMedium.copyWith(color: AppColors.white),
+          titleSmall: AppTypography.titleSmall.copyWith(color: AppColors.white),
+          bodyLarge: AppTypography.bodyLarge.copyWith(color: AppColors.grey100),
+          bodyMedium: AppTypography.bodyMedium.copyWith(color: AppColors.grey200),
+          bodySmall: AppTypography.bodySmall.copyWith(color: AppColors.grey300),
+          labelLarge: AppTypography.labelLarge.copyWith(color: AppColors.white),
+          labelMedium: AppTypography.labelMedium.copyWith(color: AppColors.grey200),
+          labelSmall: AppTypography.labelSmall.copyWith(color: AppColors.grey300),
         ),
       );
 }
