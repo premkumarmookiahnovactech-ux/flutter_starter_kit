@@ -1,0 +1,46 @@
+{
+  "app_name": "Starter Kit",
+  "common": {
+    "ok": "OK",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "retry": "Retry",
+    "no_internet": "No internet connection",
+    "something_went_wrong": "Something went wrong"
+  },
+  "auth": {
+    "login": "Login",
+    "register": "Register",
+    "logout": "Logout",
+    "email": "Email",
+    "password": "Password",
+    "name": "Full Name",
+    "forgot_password": "Forgot Password?",
+    "remember_me": "Remember me",
+    "dont_have_account": "Don't have an account?",
+    "already_have_account": "Already have an account?",
+    "sign_up": "Sign Up",
+    "sign_in": "Sign In",
+    "reset_password": "Reset Password",
+    "send_reset_link": "Send Reset Link",
+    "otp_title": "Verify OTP",
+    "otp_subtitle": "Enter the code sent to your email",
+    "verify": "Verify",
+    "resend_otp": "Resend OTP",
+    "login_success": "Welcome back!",
+    "register_success": "Account created successfully!"
+  },
+  "home": {
+    "title": "Home",
+    "welcome": "Welcome to Starter Kit"
+  },
+  "errors": {
+    "unauthorized": "Session expired. Please login again.",
+    "network": "No internet connection. Please try again.",
+    "server": "Server error. Please try again later.",
+    "unknown": "An unexpected error occurred."
+  }
+}
